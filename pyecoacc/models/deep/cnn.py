@@ -1,3 +1,5 @@
+import warnings
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -26,6 +28,17 @@ class BehaviorCNNClassifier(nn.Module):
             kernel_size (int, optional): the kernel size for convolutional layers. Defaults to 5.
         """
         super().__init__()
+
+        # Each conv block halves the sequence (MaxPool1d), so k blocks need at least 2**k samples.
+        # For shorter windows only the first blocks that fit are used, with a warning.
+        max_blocks = int(sequence_length).bit_length() - 1  # = floor(log2(sequence_length))
+        if max_blocks < 1:
+            raise ValueError(f"sequence_length={sequence_length} is too short for the CNN (needs at least 2 samples).")
+        if len(conv_filters) > max_blocks:
+            warnings.warn(f"sequence_length={sequence_length} is too short for {len(conv_filters)} conv blocks "
+                          f"(needs at least {2 ** len(conv_filters)} samples); the CNN runs with "
+                          f"{max_blocks} conv blocks, conv_filters={list(conv_filters[:max_blocks])}.")
+            conv_filters = conv_filters[:max_blocks]
 
         self.conv_blocks = nn.ModuleList()
         in_channels = 3  # XYZ 
