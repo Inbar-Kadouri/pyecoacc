@@ -9,11 +9,11 @@ Complete workflow examples can be found in the examples folder.
 
 ## 📦 Installation
 
-Install from PyPI: 
+Install from PyPI with all models (recommended): 
 
 
 ```bash
-pip install pyecoacc   
+pip install "pyecoacc[all]"   
 ```
 
 Or from the source:
@@ -22,7 +22,21 @@ Or from the source:
 ```bash
 git clone https://github.com/Hezi-Resheff/pyecoacc.git
 cd pyecoacc
-pip install .
+pip install ".[all]"
+```
+
+For a lighter install, choose only what you need. The basic install (`pip install pyecoacc`) covers the features, the default Random Forest, any scikit-learn model through make_classifier_pipeline (e.g. SVM, KNN) and the validation tools. Other models need extra packages:
+
+```bash
+pip install "pyecoacc[rocket]"    # ROCKET, MiniROCKET, MultiROCKET (sktime)
+pip install "pyecoacc[cnn]"       # CNN (torch, skorch)
+pip install "pyecoacc[xgboost]"   # XGBoost
+```
+
+For the CNN, the CPU-only build of torch is enough (smaller download, no NVIDIA libraries). Install it before pyecoacc:
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 ```
 
 #### 🔗 Dependencies

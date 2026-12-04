@@ -1,7 +1,10 @@
 numpy
 pandas
 scikit-learn
-torch
+sktime
+numba
+torch # torch: the CPU-only build is enough (smaller download, no NVIDIA libraries): pip install torch --index-url https://download.pytorch.org/whl/cpu
+# A GPU build also works; the CNN uses a GPU when available (allow_cuda=True).
 skorch
 xgboost 
 mkdocs

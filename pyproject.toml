@@ -16,16 +16,23 @@ description = "A python package for supervised learning of behavioral modes from
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [
-    { name = "Hezi Resheff", email = "Hezi.Resheff+pyecoacc@gmail.com"}
+    { name = "Hezi Resheff", email = "Hezi.Resheff+pyecoacc@gmail.com"},
+    { name = "Inbar Kadouri", email = "Inbarkadouri@mail.tau.ac.il" }
 ]
 requires-python = ">=3.8"
 dependencies = [
     "numpy",
     "pandas",
-    "scikit-learn",
-    "torch",
-    "skorch"
+    "scikit-learn"
 ]
+
+# Optional extras, so each user installs only what their models need (see README > Installation)
+[project.optional-dependencies]
+rocket = ["sktime", "numba"]
+# torch: the CPU-only build is enough; see README > Installation
+cnn = ["torch", "skorch"]
+xgboost = ["xgboost"]
+all = ["pyecoacc[rocket,cnn,xgboost]"]
 
 [project.urls]
 Homepage = "https://github.com/Hezi-Resheff/pyecoacc"
