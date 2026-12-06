@@ -50,7 +50,7 @@ def model_analytics_cv(X, y, model, cv=5, cv_method="stratified", individuals=No
     details = dict()
 
     le = LabelEncoder()
-    y_encoded = le.fit_transform(y)
+    y_encoded = le.fit_transform(y).astype(np.int64)  # int64 on every platform (torch needs it; Windows may give int32)
 
     split_indices = None
 
