@@ -1,0 +1,6 @@
+# Outputs and local environments (not tracked)
+results*/
+logs/
+smoke_test/
+.slurm_tmp/
+.venv-slurm/

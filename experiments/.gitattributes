@@ -1,0 +1,3 @@
+# Shell scripts must keep Unix line endings, also when edited on Windows
+*.sh text eol=lf
+*.sbatch text eol=lf

@@ -1,0 +1,19 @@
+# One CPU-only environment for ALL models (used by setup_environment.sh).
+# Versions are pinned so local and SLURM runs use identical code paths.
+# numpy is kept at 1.26.4 because numba (used by the ROCKET family through
+# sktime) is sensitive to the numpy version; earlier runs were validated on it.
+#
+# PyTorch is NOT listed here: setup_environment.sh installs the CPU-only build
+# (torch==2.5.1) from the PyTorch index, which plain pip cannot select from here.
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3; python_version == "3.10"
+scipy==1.17.1; python_version >= "3.11" and python_version < "3.13"
+scikit-learn==1.7.2
+sktime==0.40.1
+numba==0.65.1
+joblib==1.5.3
+threadpoolctl==3.6.0
+xgboost==3.2.0
+skorch==1.3.1
+# pyecoacc itself is installed from this repository by setup_environment.sh (pip install -e .. --no-deps).
