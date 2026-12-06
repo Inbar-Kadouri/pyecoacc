@@ -23,7 +23,7 @@ def compute_confusion_matrix(y_true, y_pred, normalize='true', round=2):
 
 
 def model_analytics_cv(X, y, model, cv=5, cv_method="stratified", individuals=None,
-                       random_state=42):
+                       random_state=42, relabel_per_fold=False, return_details=False):
     """Computes model analytics table.
 
     Args:
@@ -34,6 +34,8 @@ def model_analytics_cv(X, y, model, cv=5, cv_method="stratified", individuals=No
         cv_method (str, optional): cross-validation method. Options include stratified, animal-groups, and LOIO. Defaults to "stratified".
         individuals (np.array, optional): individual identifiers for grouping. Defaults to None.
         random_state (int, optional): random state for reproducibility. Defaults to 42.
+        relabel_per_fold (bool, optional): renumber the training labels of each split as 0..K-1 (needed by XGBoost). Defaults to False.
+        return_details (bool, optional): also return the true and predicted labels of each split. Defaults to False.
 
 
     Returns:
@@ -41,9 +43,11 @@ def model_analytics_cv(X, y, model, cv=5, cv_method="stratified", individuals=No
         mean_report (DataFrame): mean classification report across CV splits
         std_report (DataFrame): standard deviation of classification report across CV splits
         splits_output (dict): detailed classification reports per CV split
+        details (dict, only if return_details=True): per CV split, the true and predicted labels
     """
     splits_output = dict()
     overall_accuracy = dict()
+    details = dict()
 
     le = LabelEncoder()
     y_encoded = le.fit_transform(y)
@@ -69,7 +73,15 @@ def model_analytics_cv(X, y, model, cv=5, cv_method="stratified", individuals=No
         X_train, X_test = X[train_index], X[test_index]
         y_train, y_test = y_encoded[train_index], y_encoded[test_index]
 
+        # XGBoost requires labels 0..K-1 (xgboost docs): renumber within the split and translate back
+        if relabel_per_fold:
+            split_le = LabelEncoder().fit(y_train)
+            y_train = split_le.transform(y_train)
+
         y_hat = model.fit(X_train, y_train).predict(X_test)
+
+        if relabel_per_fold:
+            y_hat = split_le.inverse_transform(y_hat)
 
         group_name = None
         if cv_method in ("stratified", "animal-groups"):
@@ -82,14 +94,18 @@ def model_analytics_cv(X, y, model, cv=5, cv_method="stratified", individuals=No
         report = classification_report(le.inverse_transform(y_test), le.inverse_transform(y_hat),
                                        labels=le.classes_,
                                        output_dict=True,
-                                       zero_division=0)
+                                       # a behaviour absent from this test split gets NaN (left out of the means), not 0
+                                       zero_division=np.nan)
         report = pd.DataFrame(report)
         report.drop("accuracy", axis=1, inplace=True)
         splits_output[f"split-{group_name}"] = report
+        details[f"split-{group_name}"] = {"y_true": le.inverse_transform(y_test), "y_pred": le.inverse_transform(y_hat)}
 
     mean_report = pd.concat(splits_output.values()).groupby(level=0).mean()
     std_report = pd.concat(splits_output.values()).groupby(level=0).std()
 
+    if return_details:
+        return overall_accuracy, mean_report, std_report, splits_output, details
     return overall_accuracy, mean_report, std_report, splits_output
 
 
