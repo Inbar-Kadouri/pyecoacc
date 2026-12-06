@@ -37,6 +37,17 @@ def data_registry():
 reg = data_registry()
 
 
+def individuals_map():
+    """ Load the corrections from dataset ID to individual animal (individuals.csv), if the file exists.
+    Some datasets record several sessions of one animal under different IDs; mapping them to the
+    animal keeps all of its windows in the same fold (animal-groups, LOIO validation).
+    """
+    path = os.path.join(os.path.dirname(__file__), "individuals.csv")
+    if not os.path.exists(path):
+        return pd.DataFrame(columns=["dataset", "ID", "individual"])
+    return pd.read_csv(path, dtype=str)
+
+
 # TODO: deal with this later 
 # def load_raw_dataset(dataset_name):
 #     load_func = eval(reg.loc[dataset_name, "loader"])
@@ -74,12 +85,13 @@ def load_all_segmented_datasets(format=FORMAT_XYZXYZ, data_dir=None):
     
 
 
-def load_dataset(dataset_name, data_dir=None):
+def load_dataset(dataset_name, data_dir=None, merge_sessions=True):
     """Load one segmented dataset as arrays ready for model training and validation.
 
     Args:
         dataset_name (str): name of the dataset in the registry (e.g. "Harel-Baboons").
         data_dir (str, optional): folder with the segmented files. Defaults to SEGMENTS_DIR.
+        merge_sessions (bool, optional): map IDs to individual animals using individuals.csv. Defaults to True.
 
     Returns:
         X (np.array): one row per window, interleaved samples x1, y1, z1, x2, y2, z2, ...
@@ -103,5 +115,10 @@ def load_dataset(dataset_name, data_dir=None):
         raise ValueError(f"{dataset_name}: the acceleration data contain NaN or infinite values")
 
     y = data[LABEL_COLUMN].astype(str).to_numpy()
-    individuals = data[ID_COLUMN].fillna(UNKNOWN_ID).astype(str).to_numpy()
+    individuals = data[ID_COLUMN].fillna(UNKNOWN_ID).astype(str)
+    if merge_sessions:
+        corrections = individuals_map()
+        corrections = corrections[corrections["dataset"] == dataset_name]
+        individuals = individuals.replace(dict(zip(corrections["ID"], corrections["individual"])))
+    individuals = individuals.to_numpy()
     return X, y, individuals

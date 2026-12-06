@@ -1,0 +1,37 @@
+dataset,ID,individual,source
+Rotics-Meerkats,VHMM029_201905161046,VHMM029,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VHMM029_201905201047,VHMM029,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VHMM029_201905211644,VHMM029,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VHMM030_201905201552,VHMM030,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF221_201903231754,VWF221,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF222_201903231739,VWF222,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF224_201903231815,VWF224,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF237_202005071634,VWF237,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF237_202005071724,VWF237,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF237_202005091030,VWF237,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF238_202005071605,VWF238,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VWF238_202005071647,VWF238,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VZUM052_202006151039,VZUM052,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VZUM052_202006151119,VZUM052,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VZUM053_202006081100,VZUM053,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VZUM053_202006081133,VZUM053,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VZUM053_202006151051,VZUM053,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VZUM054_202006081121,VZUM054,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Rotics-Meerkats,VZUM054_202006151132,VZUM054,Resheff et al. 2024: 10 individuals; ID = individual_recording-start
+Clemente-Echidna,B1_2,B1,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,B2_2,B2,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E1_1,E1,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E1_2,E1,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E1_3,E1,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E2_3,E2,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E3_3,E3,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E5_2,E5,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E5_3,E5,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,E6_2,E6,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,Frank_1,Frank,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,Frank_2,Frank,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,Green_1,Green,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,Green_2,Green,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,Orange_1,Orange,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Clemente-Echidna,Orange_2,Orange,Clemente et al. 2016: recaptured every 1-4 days; ID = individual_session
+Gaschk-Quoll,CaylessTD2,CaylessTD,Gaschk et al. 2023: devices refitted after recapture; most likely a second deployment
